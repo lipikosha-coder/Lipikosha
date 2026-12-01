@@ -20,7 +20,7 @@ export function generateProductPdfBlob(product: Product, orderId: string): Blob 
   const streamContent = `BT
 /F1 18 Tf
 50 780 Td
-(LIPI KOSHA - A Treasury of Digital Resources) Tj
+(PAPERPUFF - A little puff of knowledge.) Tj
 ET
 BT
 /F1 14 Tf
@@ -56,12 +56,12 @@ BT
 0 -16 Td
 (3. Commercial and personal rights granted perpetually.) Tj
 0 -16 Td
-(4. For support or archive access: contact@lipikosha.internal) Tj
+(4. For support or archive access: support@paperpuff.in) Tj
 ET
 BT
 /F1 9 Tf
 50 100 Td
-(Copyright Lipi Kosha. All Rights Reserved. Instant delivery via UPI.) Tj
+(Copyright PaperPuff. All Rights Reserved. Instant delivery via Razorpay.) Tj
 ET`;
 
   const streamLength = streamContent.length;

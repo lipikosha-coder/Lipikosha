@@ -4,18 +4,15 @@ import React, { useState, Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useSearchParams, useRouter } from "next/navigation";
-import { PRODUCTS, Category, Product, getProductById } from "@/lib/products";
+import { PRODUCTS, Category, getProductById } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
 import { CategoryFilter } from "@/components/CategoryFilter";
 import { useCart } from "@/context/CartContext";
 import {
   ArrowRight,
-  ShieldCheck,
-  Zap,
   Sparkles,
   Lock,
   BookOpen,
-  Check,
 } from "lucide-react";
 
 function HomeContent() {
@@ -51,35 +48,35 @@ function HomeContent() {
       {/* Ad-Landing Spotlight Mode (/?item=<slug>) */}
       {spotlightProduct && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-r from-[#FFFDF8] via-[#FAF7F0] to-[#F5ECE0] border-2 border-[#C6923A] rounded-3xl p-6 sm:p-10 shadow-gold-glow relative overflow-hidden">
+          <div className="sketch-card p-6 sm:p-10 relative overflow-hidden">
             <div className="flex flex-col lg:flex-row items-center gap-8 justify-between">
               <div className="flex flex-col sm:flex-row items-center gap-6 max-w-2xl">
-                <div className="relative w-36 sm:w-44 aspect-[3/4] rounded-xl overflow-hidden border border-[#C6923A]/50 shadow-xl flex-shrink-0">
+                <div className="relative w-36 sm:w-44 aspect-[3/4] rounded-xl overflow-hidden border-2 border-[#141414] shadow-[4px_4px_0px_#141414] flex-shrink-0">
                   <Image
                     src={spotlightProduct.coverImage}
                     alt={spotlightProduct.title}
                     fill
-                    className="object-cover"
+                    className="object-cover grayscale contrast-125"
                     priority
                   />
-                  <div className="absolute left-0 inset-y-0 w-2.5 bg-gradient-to-r from-[#A37424] via-[#C6923A] to-[#8C6118] border-r border-black/20" />
+                  <div className="absolute left-0 inset-y-0 w-2.5 bg-[#141414] border-r border-black/40" />
                 </div>
                 <div className="space-y-4">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-white border border-[#C6923A] rounded-full text-xs font-bold text-[#8C6118]">
-                    <Sparkles className="w-3.5 h-3.5 text-[#C6923A]" />
-                    <span>Spotlight Ad Access • 1-Click UPI Unlock</span>
+                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#F5F5F5] border-2 border-[#141414] rounded-full text-xs font-bold text-[#141414]">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Spotlight Ad Access • 1-Click Unlock</span>
                   </div>
-                  <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#0E3B23] leading-tight">
+                  <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#141414] leading-tight">
                     {spotlightProduct.title}
                   </h2>
-                  <p className="text-sm text-[#5C5343] leading-relaxed">
+                  <p className="text-base text-[#4A4A4A] leading-relaxed">
                     {spotlightProduct.hook}
                   </p>
                   <div className="flex flex-wrap gap-2 pt-1">
                     {spotlightProduct.specPills.map((pill, i) => (
                       <span
                         key={i}
-                        className="px-3 py-1 bg-white border border-[#E6DEC8] rounded-md text-xs font-medium text-[#0E3B23]"
+                        className="px-3 py-1 bg-[#F5F5F5] border border-[#141414] rounded-md text-xs font-medium text-[#141414]"
                       >
                         ✓ {pill}
                       </span>
@@ -89,15 +86,15 @@ function HomeContent() {
               </div>
 
               {/* Price & CTA Action */}
-              <div className="bg-white p-6 rounded-2xl border border-[#E6DEC8] shadow-sm text-center min-w-[280px] space-y-4">
+              <div className="bg-white p-6 rounded-2xl border-2 border-[#141414] shadow-[3px_3px_0px_#141414] text-center min-w-[280px] space-y-4">
                 <div>
-                  <span className="font-heading text-4xl font-extrabold text-[#0E3B23] tabular-price">
+                  <span className="font-heading text-4xl font-extrabold text-[#141414] tabular-price">
                     ₹{spotlightProduct.price}
                   </span>
-                  <span className="text-base text-[#8A7E6B] line-through tabular-price ml-2">
+                  <span className="text-base text-[#737373] line-through tabular-price ml-2">
                     ₹{spotlightProduct.mrp}
                   </span>
-                  <p className="text-xs text-[#059669] font-bold mt-1">
+                  <p className="text-xs text-[#141414] font-bold mt-1">
                     Instant PDF Unlock • Zero Login
                   </p>
                 </div>
@@ -105,17 +102,17 @@ function HomeContent() {
                 <div className="space-y-2">
                   <button
                     onClick={handleSpotlightBuy}
-                    className="w-full flex items-center justify-center gap-2 bg-[#0E3B23] hover:bg-[#165534] text-white text-sm font-semibold py-3.5 px-4 rounded-xl shadow-xs transition-all"
+                    className="w-full sketch-btn flex items-center justify-center gap-2 bg-[#141414] hover:bg-[#2E2E2E] text-white text-sm font-semibold py-3.5 px-4"
                   >
-                    <Lock className="w-4 h-4 text-[#C6923A]" />
+                    <Lock className="w-4 h-4" />
                     <span>Pay ₹{spotlightProduct.price} &amp; Unlock PDF</span>
                   </button>
 
                   <button
                     onClick={() => setPeekProduct(spotlightProduct)}
-                    className="w-full flex items-center justify-center gap-1.5 py-2 text-xs font-medium text-[#0E3B23] hover:bg-[#FAF7F0] rounded-lg transition-colors border border-transparent hover:border-[#E6DEC8]"
+                    className="w-full flex items-center justify-center gap-1.5 py-2 text-xs font-semibold text-[#141414] hover:bg-[#F5F5F5] rounded-lg transition-colors border-2 border-transparent hover:border-[#141414]"
                   >
-                    <BookOpen className="w-3.5 h-3.5 text-[#C6923A]" />
+                    <BookOpen className="w-3.5 h-3.5" />
                     <span>Peek Inside the PDF</span>
                   </button>
                 </div>
@@ -125,57 +122,57 @@ function HomeContent() {
         </section>
       )}
 
-      {/* 1. Hero Section matching exact blueprint micro-copy */}
+      {/* 1. Hero Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left Column: Eyebrow + Headline + Actions */}
           <div className="lg:col-span-7 space-y-6">
-            {/* Pill: ⚡ Instant PDF Unlock • No Login */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#C6923A] text-[#8C6118] text-xs font-bold tracking-wide shadow-xs">
-              <span>⚡</span>
+            {/* Pill */}
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border-2 border-[#141414] text-[#141414] text-sm font-bold tracking-wide shadow-[2px_2px_0px_#141414]">
+              <span>✎</span>
               <span>Instant PDF Unlock • No Login</span>
             </div>
 
-            {/* Headline: Pay Once. Unlock Your Digital Treasury. */}
-            <h1 className="font-cinzel text-4xl sm:text-5xl lg:text-6xl font-bold text-[#0E3B23] tracking-tight leading-[1.12]">
-              Pay Once. Unlock Your Digital Treasury.
+            {/* Headline */}
+            <h1 className="font-cinzel text-4xl sm:text-5xl lg:text-6xl font-bold text-[#141414] tracking-tight leading-[1.15]">
+              Pay Once. Unlock Your Digital Sketchbook.
             </h1>
 
-            {/* Subtext: Curated AI prompt vaults, 8,000+ cartoon videos, databases & templates—delivered the second UPI clears. */}
-            <p className="text-base sm:text-lg text-[#5C5343] leading-relaxed max-w-2xl">
+            {/* Subtext */}
+            <p className="text-lg sm:text-xl text-[#4A4A4A] leading-relaxed max-w-2xl">
               Curated AI prompt vaults, 8,000+ cartoon videos, databases &amp; templates—delivered
-              the second UPI clears.
+              the second payment clears.
             </p>
 
-            {/* CTAs: [Browse Treasury] [How It Works] */}
+            {/* CTAs */}
             <div className="flex flex-wrap items-center gap-4 pt-1">
               <Link
                 href="/resources"
-                className="flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#0E3B23] hover:bg-[#165534] text-white font-semibold text-sm sm:text-base shadow-sm hover:shadow transition-all group"
+                className="sketch-btn flex items-center justify-center gap-2 px-7 py-3.5 bg-[#141414] hover:bg-[#2E2E2E] text-white font-semibold text-base group"
               >
-                <span>Browse Treasury</span>
-                <ArrowRight className="w-4 h-4 text-[#C6923A] group-hover:translate-x-1 transition-transform" />
+                <span>Browse Library</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
 
               <button
                 onClick={scrollToHowItWorks}
-                className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-[#FAF7F0] text-[#0E3B23] border border-[#E6DEC8] hover:border-[#C6923A] font-semibold text-sm sm:text-base transition-all"
+                className="sketch-btn flex items-center justify-center gap-2 px-6 py-3.5 bg-white hover:bg-[#F5F5F5] text-[#141414] font-semibold text-base"
               >
                 <span>How It Works</span>
               </button>
             </div>
           </div>
 
-          {/* Right Column: Crest Emblem Card */}
+          {/* Right Column: PaperPuff Pencil Sketch Mascot Card */}
           <div className="lg:col-span-5 flex justify-center">
-            <div className="relative w-full max-w-sm aspect-square rounded-3xl bg-white border border-[#E6DEC8] p-8 shadow-card flex flex-col items-center justify-center text-center overflow-hidden group hover:border-[#C6923A] transition-all">
-              <div className="absolute inset-0 bg-[radial-gradient(#E6DEC8_1px,transparent_1px)] [background-size:20px_20px] opacity-40" />
+            <div className="sketch-card relative w-full max-w-sm aspect-square p-6 flex flex-col items-center justify-center text-center overflow-hidden group">
+              <div className="absolute inset-0 bg-[radial-gradient(#d4d4d4_1px,transparent_1px)] [background-size:18px_18px] opacity-50" />
 
-              <div className="relative z-10 w-44 h-44 rounded-full bg-[#FAF7F0] border-2 border-[#C6923A]/40 p-4 shadow-inner mb-5 group-hover:scale-105 transition-transform duration-300">
+              <div className="relative z-10 w-full h-64 rounded-2xl bg-white border-2 border-dashed border-[#141414] p-3 mb-3 group-hover:scale-[1.02] transition-transform duration-300">
                 <div className="relative w-full h-full">
                   <Image
-                    src="/logo.png"
-                    alt="Lipi Kosha Crest Emblem"
+                    src="/logo.jpg"
+                    alt="PaperPuff — A little puff of knowledge."
                     fill
                     className="object-contain"
                     priority
@@ -183,12 +180,12 @@ function HomeContent() {
                 </div>
               </div>
 
-              <div className="relative z-10 space-y-1">
-                <p className="font-cinzel text-xl font-bold text-[#0E3B23]">
-                  LIPI KOSHA
+              <div className="relative z-10 space-y-0.5">
+                <p className="font-cinzel text-2xl font-bold text-[#141414]">
+                  PaperPuff
                 </p>
-                <p className="text-xs text-[#8C6118] font-medium tracking-wide italic">
-                  “A Treasury of Digital Resources.”
+                <p className="text-sm text-[#4A4A4A] font-medium tracking-wide">
+                  — A little puff of knowledge. —
                 </p>
               </div>
             </div>
@@ -198,9 +195,9 @@ function HomeContent() {
 
       {/* 2. Browse by category */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="border-b border-[#E6DEC8] pb-4">
-          <h2 className="font-cinzel text-xl sm:text-2xl font-bold text-[#0E3B23] mb-4">
-            Browse Treasury Categories
+        <div className="border-b-2 border-dashed border-[#141414] pb-4">
+          <h2 className="font-cinzel text-2xl sm:text-3xl font-bold text-[#141414] mb-4">
+            Browse Categories
           </h2>
           <CategoryFilter
             activeCategory={selectedCategory}
@@ -213,16 +210,16 @@ function HomeContent() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[#C6923A]">
-              Handcrafted Vaults
+            <span className="text-xs font-bold uppercase tracking-wider text-[#525252]">
+              Hand-Picked Collections
             </span>
-            <h2 className="font-cinzel text-2xl sm:text-3xl font-bold text-[#0E3B23] mt-1">
+            <h2 className="font-cinzel text-3xl sm:text-4xl font-bold text-[#141414] mt-1">
               Featured Bundles
             </h2>
           </div>
           <Link
             href="/resources"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0E3B23] hover:text-[#C6923A] transition-colors"
+            className="inline-flex items-center gap-1.5 text-base font-bold text-[#141414] hover:underline decoration-dashed transition-colors"
           >
             <span>View all 12 resources</span>
             <ArrowRight className="w-4 h-4" />
@@ -236,50 +233,56 @@ function HomeContent() {
         </div>
       </section>
 
-      {/* 4. How It Works (3 Visual Steps matching blueprint micro-copy) */}
+      {/* 4. How It Works (3 Visual Steps) */}
       <section
         id="how-it-works"
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-8"
       >
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#C6923A]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#525252]">
             Zero Contact • Immediate Fulfillment
           </span>
-          <h2 className="font-cinzel text-2xl sm:text-3xl font-bold text-[#0E3B23]">
+          <h2 className="font-cinzel text-3xl sm:text-4xl font-bold text-[#141414]">
             How It Works
           </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Step 1: 01 Pick a Vault */}
-          <div className="bg-white rounded-2xl border border-[#E6DEC8] p-6 shadow-xs hover:border-[#C6923A] transition-colors space-y-3">
-            <span className="font-cinzel text-2xl font-bold text-[#C6923A]">01</span>
-            <h3 className="font-heading text-lg font-bold text-[#0E3B23]">
-              Pick a Vault
+          {/* Step 1 */}
+          <div className="sketch-card p-6 space-y-3">
+            <span className="font-cinzel text-3xl font-bold text-[#141414] border-b-2 border-dashed border-[#141414] pb-1 inline-block">
+              01
+            </span>
+            <h3 className="font-heading text-xl font-bold text-[#141414]">
+              Pick a Bundle
             </h3>
-            <p className="text-xs text-[#5C5343] leading-relaxed">
+            <p className="text-base text-[#4A4A4A] leading-relaxed">
               Choose from 12 curated PDF bundles starting at ₹49.
             </p>
           </div>
 
-          {/* Step 2: 02 Pay via UPI */}
-          <div className="bg-white rounded-2xl border border-[#E6DEC8] p-6 shadow-xs hover:border-[#C6923A] transition-colors space-y-3">
-            <span className="font-cinzel text-2xl font-bold text-[#C6923A]">02</span>
-            <h3 className="font-heading text-lg font-bold text-[#0E3B23]">
-              Pay via UPI
+          {/* Step 2 */}
+          <div className="sketch-card p-6 space-y-3">
+            <span className="font-cinzel text-3xl font-bold text-[#141414] border-b-2 border-dashed border-[#141414] pb-1 inline-block">
+              02
+            </span>
+            <h3 className="font-heading text-xl font-bold text-[#141414]">
+              Pay via Razorpay
             </h3>
-            <p className="text-xs text-[#5C5343] leading-relaxed">
-              One-tap checkout via GPay, PhonePe, or Paytm—no signup.
+            <p className="text-base text-[#4A4A4A] leading-relaxed">
+              One-tap checkout via GPay, PhonePe, Paytm, QR, or Cards—no signup.
             </p>
           </div>
 
-          {/* Step 3: 03 Download Now */}
-          <div className="bg-white rounded-2xl border border-[#E6DEC8] p-6 shadow-xs hover:border-[#C6923A] transition-colors space-y-3">
-            <span className="font-cinzel text-2xl font-bold text-[#C6923A]">03</span>
-            <h3 className="font-heading text-lg font-bold text-[#0E3B23]">
+          {/* Step 3 */}
+          <div className="sketch-card p-6 space-y-3">
+            <span className="font-cinzel text-3xl font-bold text-[#141414] border-b-2 border-dashed border-[#141414] pb-1 inline-block">
+              03
+            </span>
+            <h3 className="font-heading text-xl font-bold text-[#141414]">
               Download Now
             </h3>
-            <p className="text-xs text-[#5C5343] leading-relaxed">
+            <p className="text-base text-[#4A4A4A] leading-relaxed">
               Your PDF unlocks immediately on screen. Save it right away.
             </p>
           </div>
@@ -288,18 +291,18 @@ function HomeContent() {
 
       {/* Sticky Bottom Bar for Spotlight mode on mobile */}
       {spotlightProduct && (
-        <div className="fixed bottom-0 inset-x-0 z-40 p-3 bg-white/95 backdrop-blur-md border-t border-[#E6DEC8] flex items-center justify-between sm:hidden shadow-lg animate-in slide-in-from-bottom duration-200">
+        <div className="fixed bottom-0 inset-x-0 z-40 p-3 bg-white border-t-2 border-[#141414] flex items-center justify-between sm:hidden shadow-lg animate-in slide-in-from-bottom duration-200">
           <div>
-            <p className="font-bold text-xs text-[#0E3B23] truncate max-w-[180px]">
+            <p className="font-bold text-xs text-[#141414] truncate max-w-[180px]">
               {spotlightProduct.title}
             </p>
-            <p className="font-extrabold text-sm text-[#0E3B23]">
+            <p className="font-extrabold text-sm text-[#141414]">
               ₹{spotlightProduct.price}
             </p>
           </div>
           <button
             onClick={handleSpotlightBuy}
-            className="px-5 py-2.5 bg-[#0E3B23] text-white text-xs font-bold rounded-full shadow-xs"
+            className="sketch-btn px-5 py-2.5 bg-[#141414] text-white text-xs font-bold"
           >
             Pay ₹{spotlightProduct.price} &amp; Unlock PDF
           </button>
@@ -311,7 +314,7 @@ function HomeContent() {
 
 export default function HomePage() {
   return (
-    <Suspense fallback={<div className="p-12 text-center text-sm text-[#6B5E49]">Loading Treasury...</div>}>
+    <Suspense fallback={<div className="p-12 text-center text-sm text-[#525252]">Loading PaperPuff...</div>}>
       <HomeContent />
     </Suspense>
   );

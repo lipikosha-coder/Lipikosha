@@ -44,67 +44,68 @@ export function ProductDetailClient({
 
   return (
     <div className="space-y-16">
-      {/* 2-Column Product Layout matching wireframe */}
+      {/* 2-Column Product Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         {/* Left Column: Visual Preview + What's inside Checklist */}
         <div className="lg:col-span-7 space-y-8">
           {/* Main Visual Preview Box */}
-          <div className="relative w-full rounded-2xl border border-[#E6DEC8] bg-gradient-to-br from-[#FAF7F0] via-white to-[#F3EDE0] p-6 sm:p-8 flex flex-col items-center justify-center overflow-hidden shadow-card">
-            {/* Background geometric overlay */}
-            <div className="absolute inset-0 bg-[radial-gradient(#0E3B23_1px,transparent_1px)] [background-size:24px_24px] opacity-10" />
+          <div className="sketch-card relative w-full pencil-hatch p-6 sm:p-8 flex flex-col items-center justify-center overflow-hidden">
+            <div className="absolute inset-0 bg-[radial-gradient(#141414_1px,transparent_1px)] [background-size:24px_24px] opacity-10" />
 
             {/* Top row badges */}
             <div className="relative z-10 w-full flex items-center justify-between mb-6">
               {product.badge ? (
-                <span className="bg-[#FAF7F0] border border-[#C6923A] text-[#8C6118] text-xs font-bold px-3 py-1 rounded-full shadow-xs">
+                <span className="bg-white border-2 border-[#141414] text-[#141414] text-xs font-bold px-3 py-1 rounded-full shadow-[2px_2px_0px_#141414]">
                   ★ {product.badge}
                 </span>
-              ) : <div />}
-              <span className="bg-white/90 border border-[#E6DEC8] text-[#5C5343] text-xs font-mono px-2.5 py-1 rounded-md flex items-center gap-1">
-                <span className="font-bold text-[#0E3B23]">PDF</span>
+              ) : (
+                <div />
+              )}
+              <span className="bg-white border-2 border-[#141414] text-[#141414] text-xs font-mono px-2.5 py-1 rounded-md flex items-center gap-1">
+                <span className="font-bold">PDF</span>
                 <span>Document</span>
               </span>
             </div>
 
             {/* Cover Image in 3/4 aspect ratio */}
-            <div className="relative z-10 w-48 sm:w-60 aspect-[3/4] rounded-xl overflow-hidden shadow-2xl border border-[#C6923A]/40 mb-6 flex-shrink-0">
+            <div className="relative z-10 w-48 sm:w-60 aspect-[3/4] rounded-xl overflow-hidden border-2 border-[#141414] shadow-[6px_8px_0px_#141414] mb-6 flex-shrink-0">
               <Image
                 src={product.coverImage}
                 alt={product.title}
                 fill
                 priority
-                className="object-cover"
+                className="object-cover grayscale contrast-125"
                 sizes="(max-width: 640px) 192px, 240px"
               />
-              <div className="absolute left-0 inset-y-0 w-3 bg-gradient-to-r from-[#A37424] via-[#C6923A] to-[#8C6118] border-r border-black/20" />
+              <div className="absolute left-0 inset-y-0 w-3 bg-[#141414] border-r border-black/40" />
             </div>
 
             {/* Bottom metadata strip */}
-            <div className="relative z-10 w-full flex items-center justify-between text-xs text-[#6B5E49] pt-4 border-t border-[#E6DEC8]/60">
-              <span className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-[#059669]" />
+            <div className="relative z-10 w-full flex items-center justify-between text-xs text-[#4A4A4A] pt-4 border-t-2 border-dashed border-[#D4D4D4]">
+              <span className="flex items-center gap-1.5 font-semibold text-[#141414]">
+                <ShieldCheck className="w-4 h-4" />
                 <span>Verified Clean &amp; Instant Access</span>
               </span>
-              <span className="font-mono text-[#0E3B23] font-semibold">{product.fileName}</span>
+              <span className="font-mono text-[#141414] font-semibold">{product.fileName}</span>
             </div>
           </div>
 
-          {/* What's inside Section matching wireframe */}
-          <div className="bg-white rounded-2xl border border-[#E6DEC8] p-6 sm:p-8 shadow-card space-y-6">
-            <div className="border-b border-[#E6DEC8] pb-4 flex items-center justify-between">
-              <h3 className="font-cinzel text-xl sm:text-2xl font-bold text-[#0E3B23]">
+          {/* What's inside Section */}
+          <div className="sketch-card p-6 sm:p-8 space-y-6">
+            <div className="border-b-2 border-dashed border-[#D4D4D4] pb-4 flex items-center justify-between">
+              <h3 className="font-cinzel text-2xl font-bold text-[#141414]">
                 What&apos;s inside
               </h3>
-              <span className="text-xs font-semibold text-[#C6923A] bg-[#FAF7F0] border border-[#E6DEC8] px-3 py-1 rounded-full">
+              <span className="text-xs font-bold text-[#141414] bg-[#F5F5F5] border-2 border-[#141414] px-3 py-1 rounded-full">
                 {product.deliverables.length} Deliverables
               </span>
             </div>
 
-            {/* Checklist items with checkmarks */}
+            {/* Checklist items */}
             <ul className="space-y-3.5">
               {product.deliverables.map((item, index) => (
-                <li key={index} className="flex items-start gap-3 text-sm text-[#4A4234]">
-                  <div className="w-5 h-5 rounded-full bg-[#E8F5EE] border border-[#059669]/30 text-[#059669] flex items-center justify-center flex-shrink-0 mt-0.5">
+                <li key={index} className="flex items-start gap-3 text-base text-[#141414]">
+                  <div className="w-5 h-5 rounded-full bg-[#141414] text-white flex items-center justify-center flex-shrink-0 mt-0.5">
                     <Check className="w-3.5 h-3.5 stroke-[2.5]" />
                   </div>
                   <span className="leading-relaxed font-medium">{item}</span>
@@ -113,152 +114,144 @@ export function ProductDetailClient({
             </ul>
 
             {/* PDF File Details */}
-            <div className="pt-4 border-t border-[#E6DEC8]">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#6B5E49] mb-3 flex items-center gap-1.5">
-                <FolderOpen className="w-3.5 h-3.5 text-[#0E3B23]" />
+            <div className="pt-4 border-t-2 border-dashed border-[#D4D4D4]">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#525252] mb-3 flex items-center gap-1.5">
+                <FolderOpen className="w-3.5 h-3.5 text-[#141414]" />
                 Instant Download Deliverable
               </p>
-              <div className="p-3 rounded-lg bg-[#FAF7F0] border border-[#E6DEC8] font-mono text-xs flex items-center justify-between">
+              <div className="p-3 rounded-xl bg-[#F5F5F5] border-2 border-[#141414] font-mono text-xs flex items-center justify-between">
                 <div className="flex items-center gap-2 truncate">
-                  <FileText className="w-4 h-4 text-[#0E3B23] flex-shrink-0" />
-                  <span className="text-[#0E3B23] font-semibold truncate">{product.fileName}</span>
+                  <FileText className="w-4 h-4 text-[#141414] flex-shrink-0" />
+                  <span className="text-[#141414] font-semibold truncate">{product.fileName}</span>
                 </div>
-                <span className="text-[11px] font-bold text-[#059669] bg-[#E8F5EE] px-2 py-0.5 rounded flex-shrink-0 ml-2">
+                <span className="text-[11px] font-bold text-white bg-[#141414] px-2.5 py-0.5 rounded flex-shrink-0 ml-2">
                   Ready to Download
                 </span>
               </div>
             </div>
 
             {/* Specifications Details */}
-            <div className="pt-4 border-t border-[#E6DEC8] grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-              <div className="p-3 bg-[#FAF7F0] rounded-xl border border-[#E6DEC8]">
-                <span className="font-semibold text-[#0E3B23] block mb-1">Commercial License</span>
-                <span className="text-[#5C5343]">{product.specs.license}</span>
+            <div className="pt-4 border-t-2 border-dashed border-[#D4D4D4] grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div className="p-3.5 bg-[#FAFAFA] rounded-xl border-2 border-[#141414]">
+                <span className="font-bold text-[#141414] block mb-1">Commercial License</span>
+                <span className="text-[#4A4A4A]">{product.specs.license}</span>
               </div>
-              <div className="p-3 bg-[#FAF7F0] rounded-xl border border-[#E6DEC8]">
-                <span className="font-semibold text-[#0E3B23] block mb-1">Compatibility</span>
-                <span className="text-[#5C5343]">{product.specs.compatibility}</span>
+              <div className="p-3.5 bg-[#FAFAFA] rounded-xl border-2 border-[#141414]">
+                <span className="font-bold text-[#141414] block mb-1">Compatibility</span>
+                <span className="text-[#4A4A4A]">{product.specs.compatibility}</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Right Column: Sticky Purchase Panel matching wireframe */}
+        {/* Right Column: Sticky Purchase Panel */}
         <div className="lg:col-span-5 sticky top-28 space-y-6">
-          <div className="bg-white rounded-2xl border border-[#E6DEC8] p-6 sm:p-8 shadow-card space-y-6">
-            {/* Badge top */}
+          <div className="sketch-card p-6 sm:p-8 space-y-6">
             {product.badge && (
-              <div className="inline-block bg-[#FAF7F0] border border-[#C6923A] text-[#8C6118] text-xs font-bold px-3 py-1 rounded-full shadow-xs">
+              <div className="inline-block bg-[#F5F5F5] border-2 border-[#141414] text-[#141414] text-xs font-bold px-3 py-1 rounded-full">
                 {product.badge}
               </div>
             )}
 
-            {/* Product Title */}
             <div>
-              <h1 className="font-heading text-2xl sm:text-3xl font-bold text-[#0E3B23] leading-tight">
+              <h1 className="font-heading text-2xl sm:text-3xl font-bold text-[#141414] leading-tight">
                 {product.title}
               </h1>
-              <p className="text-xs font-semibold text-[#6B5E49] mt-2 tracking-wide">
+              <p className="text-xs font-semibold text-[#525252] mt-2 tracking-wide">
                 {product.category} · PDF • {product.formats || product.fileName}
               </p>
             </div>
 
-            {/* Spec Pills */}
             <div className="flex flex-wrap gap-1.5 pt-1">
               {product.specPills?.map((pill, i) => (
                 <span
                   key={i}
-                  className="px-2.5 py-1 bg-[#FAF7F0] border border-[#E6DEC8] rounded-md text-[11px] font-medium text-[#0E3B23]"
+                  className="px-2.5 py-1 bg-[#F5F5F5] border border-[#141414] rounded-md text-xs font-medium text-[#141414]"
                 >
                   {pill}
                 </span>
               ))}
             </div>
 
-            {/* Description */}
-            <p className="text-sm text-[#5C5343] leading-relaxed">
+            <p className="text-base text-[#4A4A4A] leading-relaxed">
               {product.description || product.hook}
             </p>
 
-            {/* Pricing Section matching wireframe */}
-            <div className="pt-4 border-t border-[#E6DEC8]">
+            {/* Pricing Section */}
+            <div className="pt-4 border-t-2 border-dashed border-[#D4D4D4]">
               <div className="flex items-baseline gap-3">
-                <span className="font-heading text-4xl font-extrabold text-[#0E3B23] tabular-price">
+                <span className="font-heading text-4xl font-extrabold text-[#141414] tabular-price">
                   ₹{product.price}
                 </span>
-                <span className="text-lg text-[#8A7E6B] line-through tabular-price">
+                <span className="text-lg text-[#737373] line-through tabular-price">
                   ₹{product.mrp}
                 </span>
-                <span className="text-xs font-bold text-[#059669] bg-[#E8F5EE] border border-[#059669]/20 px-2.5 py-0.5 rounded-full">
+                <span className="text-xs font-bold text-[#141414] bg-[#F5F5F5] border border-[#141414] px-2.5 py-0.5 rounded-full">
                   Save ₹{product.mrp - product.price} (
                   {Math.round(((product.mrp - product.price) / product.mrp) * 100)}% OFF)
                 </span>
               </div>
-              <p className="text-[11px] text-[#8A7E6B] mt-1">
+              <p className="text-xs text-[#525252] mt-1">
                 Inclusive of all taxes. One-time payment, perpetual usage.
               </p>
             </div>
 
-            {/* Primary & Secondary Action CTAs matching wireframe */}
+            {/* Primary & Secondary Action CTAs */}
             <div className="space-y-3 pt-2">
-              {/* Primary: Pay ₹[Price] & Download */}
               <button
                 onClick={handlePayAndDownload}
-                className="w-full flex items-center justify-center gap-2.5 bg-[#0E3B23] hover:bg-[#165534] text-white text-base font-semibold py-4 px-6 rounded-xl shadow-sm hover:shadow transition-all active:scale-[0.99] focus:outline-none"
+                className="w-full sketch-btn flex items-center justify-center gap-2.5 bg-[#141414] hover:bg-[#2E2E2E] text-white text-base font-semibold py-4 px-6"
               >
-                <Lock className="w-5 h-5 text-[#C6923A]" />
+                <Lock className="w-5 h-5" />
                 <span>Pay ₹{product.price} &amp; Download</span>
               </button>
 
-              {/* Secondary: Add to Cart */}
               <button
                 onClick={handleAddToCart}
-                className={`w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl border text-sm font-semibold transition-all ${
+                className={`w-full sketch-btn flex items-center justify-center gap-2 py-3.5 px-6 text-sm font-semibold ${
                   inCart || justAdded
-                    ? "bg-[#E8F5EE] text-[#059669] border-[#059669]/40"
-                    : "bg-white hover:bg-[#FAF7F0] text-[#0E3B23] border-[#E6DEC8] hover:border-[#C6923A]"
+                    ? "bg-[#141414] text-white"
+                    : "bg-white hover:bg-[#F5F5F5] text-[#141414]"
                 }`}
               >
                 {justAdded ? (
                   <>
-                    <Check className="w-4 h-4 text-[#059669]" />
+                    <Check className="w-4 h-4" />
                     <span>Added to Cart!</span>
                   </>
                 ) : inCart ? (
                   <>
-                    <Check className="w-4 h-4 text-[#059669]" />
+                    <Check className="w-4 h-4" />
                     <span>Already in Cart (View Cart)</span>
                   </>
                 ) : (
                   <>
-                    <ShoppingBag className="w-4 h-4 text-[#0E3B23]" />
+                    <ShoppingBag className="w-4 h-4" />
                     <span>Add to Cart</span>
                   </>
                 )}
               </button>
             </div>
 
-            {/* Reassurance text matching wireframe: Instant PDF download • Secure UPI payment */}
             <div className="pt-2 text-center">
-              <p className="text-xs font-semibold text-[#0E3B23] flex items-center justify-center gap-2">
+              <p className="text-xs font-semibold text-[#141414] flex items-center justify-center gap-2">
                 <span>Instant PDF download</span>
-                <span className="text-[#C6923A]">•</span>
-                <span>Secure UPI payment</span>
+                <span>•</span>
+                <span>Secure Razorpay payment</span>
               </p>
             </div>
 
-            {/* Trust Points Mini List */}
-            <div className="pt-4 border-t border-[#E6DEC8] space-y-2 text-xs text-[#5C5343]">
+            <div className="pt-4 border-t-2 border-dashed border-[#D4D4D4] space-y-2 text-sm text-[#4A4A4A]">
               <div className="flex items-center gap-2">
-                <Check className="w-3.5 h-3.5 text-[#059669]" />
+                <Check className="w-4 h-4 text-[#141414]" />
                 <span>Direct browser PDF download immediately upon payment</span>
               </div>
               <div className="flex items-center gap-2">
-                <Check className="w-3.5 h-3.5 text-[#059669]" />
+                <Check className="w-4 h-4 text-[#141414]" />
                 <span>No account required • Ephemeral zero-friction checkout</span>
               </div>
               <div className="flex items-center gap-2">
-                <Check className="w-3.5 h-3.5 text-[#059669]" />
+                <Check className="w-4 h-4 text-[#141414]" />
                 <span>Works on all UPI apps (GPay, PhonePe, Paytm, CRED)</span>
               </div>
             </div>
@@ -266,18 +259,18 @@ export function ProductDetailClient({
         </div>
       </div>
 
-      {/* More from the Treasury */}
-      <section className="pt-12 border-t border-[#E6DEC8] space-y-8">
+      {/* More from PaperPuff */}
+      <section className="pt-12 border-t-2 border-dashed border-[#D4D4D4] space-y-8">
         <div className="flex items-center justify-between">
-          <h2 className="font-cinzel text-2xl font-bold text-[#0E3B23]">
-            More from the Treasury
+          <h2 className="font-cinzel text-2xl sm:text-3xl font-bold text-[#141414]">
+            More from PaperPuff
           </h2>
           <Link
             href="/resources"
-            className="text-xs font-semibold text-[#0E3B23] hover:text-[#C6923A] flex items-center gap-1 transition-colors"
+            className="text-sm font-bold text-[#141414] hover:underline decoration-dashed flex items-center gap-1 transition-colors"
           >
             <span>View all 12 resources</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 

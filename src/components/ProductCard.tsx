@@ -36,7 +36,6 @@ export function ProductCard({ product, isSpotlighted = false }: ProductCardProps
     const y = e.clientY - rect.top;
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
-    // Subtle tilt within -7 to +7 degrees
     const rX = ((y - centerY) / centerY) * -7;
     const rY = ((x - centerX) / centerX) * 7;
     setRotateX(rX);
@@ -70,15 +69,15 @@ export function ProductCard({ product, isSpotlighted = false }: ProductCardProps
   return (
     <div
       id={`product-${product.id}`}
-      className={`group relative flex flex-col justify-between bg-white rounded-2xl border transition-all duration-200 overflow-hidden ${
+      className={`group relative flex flex-col justify-between bg-white rounded-2xl border-2 border-[#141414] transition-all duration-200 overflow-hidden ${
         isSpotlighted
-          ? "border-[#C6923A] ring-2 ring-[#C6923A] shadow-gold-glow spotlight-active"
-          : "border-[#E6DEC8] hover:border-[#C6923A] hover:shadow-card-hover"
+          ? "ring-2 ring-[#141414] spotlight-active"
+          : "shadow-[3px_3px_0px_#141414] hover:shadow-[6px_6px_0px_#141414] hover:-translate-y-0.5"
       }`}
     >
       {/* Top Banner if Spotlighted */}
       {isSpotlighted && (
-        <div className="bg-[#C6923A] text-white text-[11px] font-bold text-center py-1 tracking-wider uppercase flex items-center justify-center gap-1.5">
+        <div className="bg-[#141414] text-white text-xs font-bold text-center py-1 tracking-wider uppercase flex items-center justify-center gap-1.5">
           <Sparkles className="w-3 h-3" /> Selected Spotlight Item
         </div>
       )}
@@ -90,21 +89,21 @@ export function ProductCard({ product, isSpotlighted = false }: ProductCardProps
           ref={cardRef}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          className="relative w-full h-56 rounded-xl bg-gradient-to-b from-[#F7F4EB] to-[#ECE5D4] border border-[#E6DEC8] p-4 mb-4 flex items-center justify-center overflow-hidden cursor-pointer"
+          className="relative w-full h-56 rounded-xl bg-[#FAFAFA] pencil-hatch border-2 border-[#141414] p-4 mb-4 flex items-center justify-center overflow-hidden cursor-pointer"
           onClick={() => router.push(`/resources/${product.slug}`)}
           style={{
             perspective: "800px",
           }}
         >
-          {/* Subtle parchment grain */}
-          <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#0E3B23_1px,transparent_1px)] [background-size:16px_16px]" />
+          {/* Subtle pencil dot grid */}
+          <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#141414_1px,transparent_1px)] [background-size:16px_16px]" />
 
-          {/* 3D Book Cover with actual coverImage using aspect-[3/4] and object-cover */}
+          {/* 3D Book Cover in B&W monochrome */}
           <div
-            className="relative w-36 h-48 aspect-[3/4] rounded-r-lg rounded-l-xs overflow-hidden shadow-2xl border border-[#C6923A]/40 transition-transform duration-100 ease-out select-none flex-shrink-0"
+            className="relative w-36 h-48 aspect-[3/4] rounded-r-lg rounded-l-xs overflow-hidden border-2 border-[#141414] transition-transform duration-100 ease-out select-none flex-shrink-0"
             style={{
               transform: `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`,
-              boxShadow: "5px 10px 25px rgba(14, 59, 35, 0.28), -2px 0 6px rgba(0,0,0,0.3)",
+              boxShadow: "5px 8px 0px rgba(20, 20, 20, 0.85)",
             }}
           >
             <Image
@@ -112,17 +111,17 @@ export function ProductCard({ product, isSpotlighted = false }: ProductCardProps
               alt={product.title}
               fill
               sizes="(max-width: 768px) 144px, 144px"
-              className="object-cover"
+              className="object-cover grayscale contrast-125"
               priority={product.isFeatured}
             />
 
-            {/* Book Spine Gold Accent */}
-            <div className="absolute left-0 inset-y-0 w-2.5 bg-gradient-to-r from-[#A37424] via-[#C6923A] to-[#8C6118] border-r border-black/20" />
+            {/* Book Spine Pencil Accent */}
+            <div className="absolute left-0 inset-y-0 w-2.5 bg-gradient-to-r from-[#141414] via-[#404040] to-[#141414] border-r border-black/40" />
           </div>
 
           {/* Badge top-left */}
           {product.badge && (
-            <div className="absolute top-3 left-3 bg-[#FAF7F0] border border-[#C6923A] text-[#8C6118] text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs">
+            <div className="absolute top-3 left-3 bg-white border-2 border-[#141414] text-[#141414] text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-[2px_2px_0px_#141414]">
               ★ {product.badge}
             </div>
           )}
@@ -130,28 +129,28 @@ export function ProductCard({ product, isSpotlighted = false }: ProductCardProps
           {/* Quick Peek Inside overlay button */}
           <button
             onClick={handlePeekInside}
-            className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-white/90 hover:bg-white text-[#0E3B23] border border-[#E6DEC8] hover:border-[#C6923A] text-[11px] font-semibold flex items-center gap-1 shadow-xs transition-all backdrop-blur-xs"
+            className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-white hover:bg-[#F5F5F5] text-[#141414] border-2 border-[#141414] text-xs font-semibold flex items-center gap-1 shadow-[2px_2px_0px_#141414] transition-all"
           >
-            <BookOpen className="w-3.5 h-3.5 text-[#C6923A]" />
+            <BookOpen className="w-3.5 h-3.5" />
             <span>Peek Inside</span>
           </button>
         </div>
 
         {/* Category Header */}
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#C6923A] mb-1">
+        <p className="text-xs font-bold uppercase tracking-wider text-[#525252] mb-1">
           {product.category}
         </p>
 
         {/* Product Title */}
         <Link
           href={`/resources/${product.slug}`}
-          className="font-heading text-base font-bold text-[#0E3B23] hover:text-[#165534] transition-colors leading-snug line-clamp-1 mb-1.5"
+          className="font-heading text-lg font-bold text-[#141414] hover:underline decoration-dashed transition-colors leading-snug line-clamp-1 mb-1.5"
         >
           {product.title}
         </Link>
 
         {/* Short Hook */}
-        <p className="text-xs text-[#5C5343] line-clamp-2 leading-relaxed mb-3">
+        <p className="text-sm text-[#4A4A4A] line-clamp-2 leading-relaxed mb-3">
           {product.hook}
         </p>
 
@@ -160,7 +159,7 @@ export function ProductCard({ product, isSpotlighted = false }: ProductCardProps
           {product.specPills.map((pill, idx) => (
             <span
               key={idx}
-              className="text-[10px] font-medium text-[#0E3B23] bg-[#FAF7F0] border border-[#E6DEC8] px-2 py-0.5 rounded-md"
+              className="text-xs font-medium text-[#141414] bg-[#F5F5F5] border border-[#141414] px-2 py-0.5 rounded-md"
             >
               {pill}
             </span>
@@ -168,54 +167,54 @@ export function ProductCard({ product, isSpotlighted = false }: ProductCardProps
         </div>
 
         {/* Price & MRP Row */}
-        <div className="mt-auto pt-3 border-t border-[#E6DEC8]/60 flex items-baseline gap-2">
-          <span className="font-heading text-xl font-extrabold text-[#0E3B23] tabular-price">
+        <div className="mt-auto pt-3 border-t-2 border-dashed border-[#D4D4D4] flex items-baseline gap-2">
+          <span className="font-heading text-2xl font-extrabold text-[#141414] tabular-price">
             ₹{product.price}
           </span>
-          <span className="text-xs text-[#8A7E6B] line-through tabular-price">
+          <span className="text-sm text-[#737373] line-through tabular-price">
             ₹{product.mrp}
           </span>
-          <span className="text-[10px] font-bold text-[#059669] bg-[#E8F5EE] px-2 py-0.5 rounded-full ml-auto">
+          <span className="text-xs font-bold text-[#141414] bg-[#F5F5F5] border border-[#141414] px-2 py-0.5 rounded-full ml-auto">
             {Math.round(((product.mrp - product.price) / product.mrp) * 100)}% OFF
           </span>
         </div>
       </div>
 
-      {/* 3 CTAs matching blueprint: [🔒 Pay ₹Price & Download] [Peek Inside] [+ Cart] */}
+      {/* 3 CTAs */}
       <div className="px-5 pb-5 pt-1 space-y-2">
         <button
           onClick={handleDirectBuy}
-          className="w-full flex items-center justify-center gap-1.5 bg-[#0E3B23] hover:bg-[#165534] text-white text-xs font-semibold py-2.5 px-3 rounded-xl shadow-xs transition-all active:scale-[0.99]"
+          className="w-full sketch-btn flex items-center justify-center gap-1.5 bg-[#141414] hover:bg-[#2E2E2E] text-white text-sm font-semibold py-2.5 px-3"
         >
-          <Lock className="w-3.5 h-3.5 text-[#C6923A]" />
+          <Lock className="w-3.5 h-3.5" />
           <span>Pay ₹{product.price} &amp; Download</span>
         </button>
 
         <div className="grid grid-cols-2 gap-2">
           <button
             onClick={handlePeekInside}
-            className="flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg bg-white hover:bg-[#FAF7F0] text-[#0E3B23] border border-[#E6DEC8] hover:border-[#C6923A] text-xs font-medium transition-all"
+            className="flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg bg-white hover:bg-[#F5F5F5] text-[#141414] border-2 border-[#141414] text-xs font-semibold transition-all"
           >
-            <BookOpen className="w-3.5 h-3.5 text-[#C6923A]" />
+            <BookOpen className="w-3.5 h-3.5" />
             <span>Peek Inside</span>
           </button>
 
           <button
             onClick={handleAddToCart}
-            className={`flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg border text-xs font-medium transition-all ${
+            className={`flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg border-2 text-xs font-semibold transition-all ${
               inCart
-                ? "bg-[#E8F5EE] text-[#059669] border-[#059669]/40"
-                : "bg-white hover:bg-[#FAF7F0] text-[#5C5343] border-[#E6DEC8] hover:border-[#C6923A]"
+                ? "bg-[#141414] text-white border-[#141414]"
+                : "bg-white hover:bg-[#F5F5F5] text-[#141414] border-[#141414]"
             }`}
           >
             {inCart ? (
               <>
-                <Check className="w-3 h-3 text-[#059669]" />
+                <Check className="w-3.5 h-3.5" />
                 <span>In Cart</span>
               </>
             ) : (
               <>
-                <ShoppingBag className="w-3 h-3" />
+                <ShoppingBag className="w-3.5 h-3.5" />
                 <span>+ Cart</span>
               </>
             )}

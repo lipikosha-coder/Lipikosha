@@ -1,5 +1,4 @@
 import React from "react";
-import Link from "next/link";
 import { Check } from "lucide-react";
 
 interface StepperProps {
@@ -15,7 +14,7 @@ export function Stepper({ currentStep }: StepperProps) {
 
   return (
     <div className="flex items-center justify-center my-8">
-      <div className="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm font-medium">
+      <div className="flex items-center gap-2 sm:gap-4 text-sm font-medium">
         {steps.map((step, index) => {
           const isCompleted = currentStep > step.number;
           const isActive = currentStep === step.number;
@@ -23,21 +22,21 @@ export function Stepper({ currentStep }: StepperProps) {
           return (
             <React.Fragment key={step.number}>
               <div
-                className={`flex items-center gap-2 px-3 py-1.5 rounded-full transition-all ${
+                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full border-2 border-[#141414] transition-all ${
                   isActive
-                    ? "bg-[#0E3B23] text-white shadow-sm font-semibold"
+                    ? "bg-[#141414] text-white shadow-[2px_2px_0px_#525252] font-bold"
                     : isCompleted
-                    ? "bg-[#E6DEC8] text-[#0E3B23]"
-                    : "text-[#8A7E6B] bg-white/60 border border-[#E6DEC8]"
+                    ? "bg-[#F5F5F5] text-[#141414] font-semibold"
+                    : "text-[#737373] bg-white"
                 }`}
               >
                 <span
-                  className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${
+                  className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold border border-[#141414] ${
                     isActive
-                      ? "bg-[#C6923A] text-white"
+                      ? "bg-white text-[#141414]"
                       : isCompleted
-                      ? "bg-[#0E3B23] text-white"
-                      : "bg-[#E6DEC8] text-[#6B5E49]"
+                      ? "bg-[#141414] text-white"
+                      : "bg-[#F5F5F5] text-[#525252]"
                   }`}
                 >
                   {isCompleted ? <Check className="w-3 h-3 stroke-[3]" /> : step.number}
@@ -46,7 +45,7 @@ export function Stepper({ currentStep }: StepperProps) {
               </div>
 
               {index < steps.length - 1 && (
-                <span className="text-[#C6923A] font-bold">—</span>
+                <span className="text-[#141414] font-bold">—</span>
               )}
             </React.Fragment>
           );

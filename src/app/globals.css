@@ -1,45 +1,48 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Patrick+Hand&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --font-cinzel: 'Cinzel', serif;
-  --font-plus-jakarta-sans: 'Plus Jakarta Sans', sans-serif;
-  --font-inter: 'Inter', sans-serif;
-  --background: #FAF7F0;
-  --foreground: #1c271f;
+  --font-sketch: 'Architects Daughter', cursive;
+  --font-pencil: 'Patrick Hand', cursive, sans-serif;
+  --background: #FFFFFF;
+  --foreground: #141414;
   --surface-card: #FFFFFF;
-  --surface-border: #E6DEC8;
-  --brand-forest: #0E3B23;
-  --brand-gold: #C6923A;
-  --brand-emerald: #059669;
+  --surface-border: #1A1A1A;
+  --brand-forest: #141414;
+  --brand-gold: #141414;
+  --brand-emerald: #141414;
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-inter), 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #FFFFFF;
+  background-image:
+    radial-gradient(#d4d4d4 0.75px, transparent 0.75px);
+  background-size: 22px 22px;
+  color: #141414;
+  font-family: var(--font-pencil), 'Patrick Hand', cursive, sans-serif;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom scrollbar matching parchment theme */
+/* Custom scrollbar matching white paper & pencil graphite */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAF7F0;
+  background: #FFFFFF;
+  border-left: 1px dashed #D4D4D4;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D4C7A5;
+  background: #2B2B2B;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #B8A578;
+  background: #000000;
 }
 
 /* Tabular figures for Indian Rupee prices */
@@ -48,27 +51,62 @@ body {
   letter-spacing: -0.02em;
 }
 
-/* Subtle parchment texture or glow */
+/* Hand-drawn pencil sketch borders & paper cards */
+.sketch-card {
+  background-color: #FFFFFF;
+  border: 2px solid #1A1A1A;
+  border-radius: 14px 18px 15px 17px / 17px 14px 18px 15px;
+  box-shadow: 3px 3px 0px #1A1A1A;
+}
+
+.sketch-btn {
+  border: 2px solid #141414;
+  border-radius: 10px 14px 11px 13px / 13px 10px 14px 11px;
+  box-shadow: 2px 2px 0px #141414;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.sketch-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #141414;
+}
+
+.sketch-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #141414;
+}
+
+.pencil-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 5px,
+    rgba(20, 20, 20, 0.05) 5px,
+    rgba(20, 20, 20, 0.05) 6px
+  );
+}
+
 .parchment-border {
-  border: 1px solid #E6DEC8;
+  border: 2px solid #1A1A1A;
 }
 
 .gold-badge {
-  background: linear-gradient(135deg, #FDF9F0 0%, #F5ECDA 100%);
-  border: 1px solid #C6923A;
-  color: #8C6118;
+  background: #FFFFFF;
+  border: 1.5px solid #141414;
+  color: #141414;
+  box-shadow: 2px 2px 0px #141414;
 }
 
 @keyframes pulseGlow {
   0%, 100% {
-    box-shadow: 0 0 15px rgba(198, 146, 58, 0.25);
+    box-shadow: 3px 3px 0px #141414;
   }
   50% {
-    box-shadow: 0 0 30px rgba(198, 146, 58, 0.55);
+    box-shadow: 6px 6px 0px #141414;
   }
 }
 
 .spotlight-active {
-  animation: pulseGlow 2.5s infinite ease-in-out;
-  border-color: #C6923A !important;
+  animation: pulseGlow 2.2s infinite ease-in-out;
+  border-color: #141414 !important;
 }

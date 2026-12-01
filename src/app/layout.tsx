@@ -7,12 +7,12 @@ import { CartDrawer } from "@/components/CartDrawer";
 import { PeekInsideDrawer } from "@/components/PeekInsideDrawer";
 
 export const metadata: Metadata = {
-  title: "Lipi Kosha — A Treasury of Digital Resources",
+  title: "PaperPuff — A little puff of knowledge.",
   description:
-    "Curated vault of 12 digital bundles, ChatGPT prompt engineering collections, B2B databases, and creative assets. Instant PDF downloads via secure UPI.",
+    "Curated vault of 12 digital bundles, ChatGPT prompt engineering collections, B2B databases, and creative assets. Instant PDF downloads via Razorpay.",
   icons: {
-    icon: "/logo.png",
-    apple: "/logo.png",
+    icon: "/logo.jpg",
+    apple: "/logo.jpg",
   },
 };
 
@@ -31,11 +31,11 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Patrick+Hand&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[#FAF7F0] text-[#1c271f] antialiased flex flex-col min-h-screen">
+      <body className="bg-white text-[#141414] antialiased flex flex-col min-h-screen">
         <CartProvider>
           <Navbar />
           <main className="flex-1">{children}</main>
