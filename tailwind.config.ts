@@ -9,35 +9,24 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        parchment: {
+        paper: {
           DEFAULT: "#FFFFFF",
-          50: "#FFFFFF",
-          100: "#FAFAFA",
-          200: "#F3F3F3",
-          300: "#D4D4D4",
-          400: "#A3A3A3",
-          500: "#737373",
+          soft: "#F8FAFC",
         },
-        forest: {
-          DEFAULT: "#141414",
-          light: "#2E2E2E",
-          dark: "#000000",
-          hover: "#262626",
+        pencil: {
+          DEFAULT: "#1E1E1E",
+          muted: "#525252",
+          light: "#D4D4D4",
         },
-        gold: {
-          DEFAULT: "#141414",
-          light: "#404040",
-          dark: "#000000",
-          subtle: "#F5F5F5",
+        puffblue: {
+          DEFAULT: "#2B84C7",
+          hover: "#1F6CA6",
+          soft: "#EAF4FB",
         },
-        emerald: {
-          download: "#141414",
-          hover: "#2E2E2E",
-        },
-        surface: {
-          card: "#FFFFFF",
-          border: "#1A1A1A",
-          muted: "#F7F7F7",
+        puffcoral: {
+          DEFAULT: "#E56B55",
+          hover: "#C9543F",
+          soft: "#FDF1EE",
         },
       },
       fontFamily: {
@@ -46,9 +35,9 @@ const config: Config = {
         body: ["var(--font-pencil)", "Patrick Hand", "cursive", "sans-serif"],
       },
       boxShadow: {
-        'card': '3px 3px 0px #1A1A1A',
-        'card-hover': '5px 5px 0px #141414',
-        'gold-glow': '4px 4px 0px #141414',
+        'card': '3px 3px 0px #1E1E1E',
+        'card-hover': '5px 5px 0px #2B84C7',
+        'gold-glow': '4px 4px 0px #E56B55',
       },
     },
   },

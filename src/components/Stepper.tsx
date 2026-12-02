@@ -22,21 +22,21 @@ export function Stepper({ currentStep }: StepperProps) {
           return (
             <React.Fragment key={step.number}>
               <div
-                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full border-2 border-[#141414] transition-all ${
+                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full border-2 border-[#1E1E1E] transition-all ${
                   isActive
-                    ? "bg-[#141414] text-white shadow-[2px_2px_0px_#525252] font-bold"
+                    ? "bg-[#2B84C7] text-white shadow-[2px_2px_0px_#1E1E1E] font-bold"
                     : isCompleted
-                    ? "bg-[#F5F5F5] text-[#141414] font-semibold"
+                    ? "bg-[#FDF1EE] text-[#1E1E1E] font-semibold"
                     : "text-[#737373] bg-white"
                 }`}
               >
                 <span
-                  className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold border border-[#141414] ${
+                  className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold border border-[#1E1E1E] ${
                     isActive
-                      ? "bg-white text-[#141414]"
+                      ? "bg-white text-[#2B84C7]"
                       : isCompleted
-                      ? "bg-[#141414] text-white"
-                      : "bg-[#F5F5F5] text-[#525252]"
+                      ? "bg-[#E56B55] text-white"
+                      : "bg-[#F8FAFC] text-[#525252]"
                   }`}
                 >
                   {isCompleted ? <Check className="w-3 h-3 stroke-[3]" /> : step.number}
@@ -45,7 +45,7 @@ export function Stepper({ currentStep }: StepperProps) {
               </div>
 
               {index < steps.length - 1 && (
-                <span className="text-[#141414] font-bold">—</span>
+                <span className="text-[#E56B55] font-bold">—</span>
               )}
             </React.Fragment>
           );

@@ -25,8 +25,6 @@ export default function DownloadPage() {
   const [downloadedIds, setDownloadedIds] = useState<string[]>([]);
   const [autoDownloaded, setAutoDownloaded] = useState(false);
 
-  // Strictly ephemeral session. If refreshed (F5) or opened without active in-memory state,
-  // redirect immediately to /resources.
   useEffect(() => {
     if (!verifiedPayment || !verifiedPayment.items || verifiedPayment.items.length === 0) {
       router.replace("/resources");
@@ -36,11 +34,9 @@ export default function DownloadPage() {
           particleCount: 85,
           spread: 70,
           origin: { y: 0.6 },
-          colors: ["#141414", "#4A4A4A", "#888888", "#E5E5E5"],
+          colors: ["#2B84C7", "#E56B55", "#1E1E1E", "#FFFFFF"],
         });
-      } catch (e) {
-        // Safe fallback
-      }
+      } catch (e) {}
     }
   }, [verifiedPayment, router]);
 
@@ -107,7 +103,7 @@ export default function DownloadPage() {
           particleCount: 50,
           spread: 60,
           origin: { y: 0.7 },
-          colors: ["#141414", "#525252", "#D4D4D4"],
+          colors: ["#2B84C7", "#E56B55", "#1E1E1E"],
         });
       } catch (e) {}
     } catch (err) {
@@ -133,23 +129,23 @@ export default function DownloadPage() {
 
       {/* Verified Header */}
       <div className="text-center space-y-4">
-        <div className="w-16 h-16 rounded-full bg-[#141414] text-white border-2 border-[#141414] shadow-[3px_3px_0px_#525252] flex items-center justify-center mx-auto">
+        <div className="w-16 h-16 rounded-full bg-[#2B84C7] text-white border-2 border-[#1E1E1E] shadow-[3px_3px_0px_#E56B55] flex items-center justify-center mx-auto">
           <CheckCircle2 className="w-9 h-9 stroke-[2.5]" />
         </div>
 
         <div className="space-y-1">
-          <h1 className="font-cinzel text-3xl sm:text-4xl font-bold text-[#141414]">
-            Payment Verified
+          <h1 className="font-cinzel text-3xl sm:text-4xl font-bold text-[#1E1E1E]">
+            Payment <span className="text-[#2B84C7]">Verified</span>
           </h1>
-          <p className="text-sm text-[#4A4A4A]">
-            Order Ref: <span className="font-mono font-bold text-[#141414]">{verifiedPayment.orderId}</span>
+          <p className="text-sm text-[#525252]">
+            Order Ref: <span className="font-mono font-bold text-[#1E1E1E]">{verifiedPayment.orderId}</span>
             {" • "}
             Paid ₹{verifiedPayment.totalPaid} via {verifiedPayment.paymentMethod}
           </p>
         </div>
 
         {autoDownloaded && (
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F5F5F5] border-2 border-[#141414] text-xs font-bold text-[#141414] animate-pulse">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EAF4FB] border-2 border-[#1E1E1E] text-xs font-bold text-[#2B84C7] animate-pulse">
             <CheckCircle2 className="w-4 h-4" />
             <span>Direct PDF download initiated to your device</span>
           </div>
@@ -157,10 +153,10 @@ export default function DownloadPage() {
       </div>
 
       {/* Critical Ephemeral Session Warning Alert */}
-      <div className="bg-[#F5F5F5] border-2 border-dashed border-[#141414] rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 shadow-[3px_3px_0px_#141414]">
-        <AlertTriangle className="w-5 h-5 text-[#141414] flex-shrink-0 mt-0.5" />
-        <div className="text-sm text-[#141414] leading-relaxed">
-          <strong className="font-bold block mb-0.5">
+      <div className="bg-[#FDF1EE] border-2 border-dashed border-[#1E1E1E] rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 shadow-[3px_3px_0px_#E56B55]">
+        <AlertTriangle className="w-5 h-5 text-[#E56B55] flex-shrink-0 mt-0.5" />
+        <div className="text-sm text-[#1E1E1E] leading-relaxed">
+          <strong className="font-bold block text-[#E56B55] mb-0.5">
             Strictly Ephemeral Session Notice:
           </strong>
           Download your PDF now. Refreshing or closing this page will end your
@@ -181,20 +177,20 @@ export default function DownloadPage() {
             >
               {/* Product Info Row */}
               <div className="flex items-center gap-4">
-                <div className="relative w-16 sm:w-20 aspect-[3/4] rounded-xl overflow-hidden border-2 border-[#141414] shadow-[2px_2px_0px_#141414] flex-shrink-0">
+                <div className="relative w-16 sm:w-20 aspect-[3/4] rounded-xl overflow-hidden border-2 border-[#1E1E1E] shadow-[2px_2px_0px_#2B84C7] flex-shrink-0">
                   <Image
                     src={product.coverImage}
                     alt={product.title}
                     fill
-                    className="object-cover grayscale contrast-125"
+                    className="object-cover"
                   />
                 </div>
 
                 <div className="space-y-1 flex-1 min-w-0">
-                  <span className="text-xs font-bold text-[#141414] bg-[#F5F5F5] border border-[#141414] px-2.5 py-0.5 rounded-full">
+                  <span className="text-xs font-bold text-[#2B84C7] bg-[#EAF4FB] border border-[#1E1E1E] px-2.5 py-0.5 rounded-full">
                     Unlocked &amp; Ready
                   </span>
-                  <h3 className="font-heading text-xl font-bold text-[#141414] truncate">
+                  <h3 className="font-heading text-xl font-bold text-[#1E1E1E] truncate">
                     {product.title}
                   </h3>
                   <p className="text-xs text-[#525252] truncate font-mono">
@@ -208,7 +204,7 @@ export default function DownloadPage() {
                 <button
                   onClick={() => handleDownload(product)}
                   disabled={isCurrentDownloading}
-                  className="w-full sketch-btn flex items-center justify-center gap-2.5 bg-[#141414] hover:bg-[#2E2E2E] text-white text-base sm:text-lg font-bold py-4 px-6"
+                  className="w-full sketch-btn flex items-center justify-center gap-2.5 bg-[#2B84C7] hover:bg-[#1F6CA6] text-white text-base sm:text-lg font-bold py-4 px-6"
                 >
                   {isCurrentDownloading ? (
                     <>
@@ -231,8 +227,8 @@ export default function DownloadPage() {
 
               {/* Reassurance sub-copy */}
               <div className="pt-2 border-t-2 border-dashed border-[#D4D4D4] flex flex-col sm:flex-row items-center justify-between text-xs text-[#525252] gap-2">
-                <span className="flex items-center gap-1.5 font-semibold text-[#141414]">
-                  <ShieldCheck className="w-4 h-4" />
+                <span className="flex items-center gap-1.5 font-semibold text-[#1E1E1E]">
+                  <ShieldCheck className="w-4 h-4 text-[#2B84C7]" />
                   <span>Verified Instant Access Document</span>
                 </span>
                 <span className="font-mono text-xs text-[#525252]">
@@ -248,7 +244,7 @@ export default function DownloadPage() {
           <div className="text-center pt-2">
             <button
               onClick={handleDownloadAll}
-              className="sketch-btn inline-flex items-center gap-2 px-6 py-3 bg-[#141414] text-white text-sm font-semibold"
+              className="sketch-btn inline-flex items-center gap-2 px-6 py-3 bg-[#E56B55] hover:bg-[#C9543F] text-white text-sm font-semibold"
             >
               <Download className="w-4 h-4" />
               <span>Download All ({verifiedPayment.items.length} PDFs)</span>
@@ -261,7 +257,7 @@ export default function DownloadPage() {
       <div className="text-center pt-8 border-t-2 border-dashed border-[#D4D4D4]">
         <Link
           href="/resources"
-          className="inline-flex items-center gap-2 text-base font-bold text-[#141414] hover:underline decoration-dashed transition-colors"
+          className="inline-flex items-center gap-2 text-base font-bold text-[#2B84C7] hover:underline decoration-dashed transition-colors"
         >
           <span>Return to PaperPuff Library</span>
           <ArrowRight className="w-4 h-4" />

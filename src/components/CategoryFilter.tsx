@@ -20,10 +20,10 @@ export function CategoryFilter({
           <button
             key={category}
             onClick={() => onSelectCategory(category)}
-            className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold transition-all duration-150 flex-shrink-0 border-2 border-[#141414] ${
+            className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold transition-all duration-150 flex-shrink-0 border-2 border-[#1E1E1E] ${
               isActive
-                ? "bg-[#141414] text-white shadow-[2px_2px_0px_#525252]"
-                : "bg-white text-[#141414] hover:bg-[#F5F5F5] shadow-[2px_2px_0px_#141414]"
+                ? "bg-[#2B84C7] text-white shadow-[2px_2px_0px_#1E1E1E]"
+                : "bg-white text-[#1E1E1E] hover:bg-[#EAF4FB] shadow-[2px_2px_0px_#1E1E1E]"
             }`}
           >
             {category}

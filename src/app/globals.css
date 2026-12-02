@@ -8,27 +8,24 @@
   --font-sketch: 'Architects Daughter', cursive;
   --font-pencil: 'Patrick Hand', cursive, sans-serif;
   --background: #FFFFFF;
-  --foreground: #141414;
-  --surface-card: #FFFFFF;
-  --surface-border: #1A1A1A;
-  --brand-forest: #141414;
-  --brand-gold: #141414;
-  --brand-emerald: #141414;
+  --foreground: #1E1E1E;
+  --puff-blue: #2B84C7;
+  --puff-coral: #E56B55;
 }
 
 body {
   background-color: #FFFFFF;
   background-image:
-    radial-gradient(#d4d4d4 0.75px, transparent 0.75px);
+    radial-gradient(#d4d4d4 0.8px, transparent 0.8px);
   background-size: 22px 22px;
-  color: #141414;
+  color: #1E1E1E;
   font-family: var(--font-pencil), 'Patrick Hand', cursive, sans-serif;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom scrollbar matching white paper & pencil graphite */
+/* Custom scrollbar matching white paper & logo crayon blue */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -38,11 +35,11 @@ body {
   border-left: 1px dashed #D4D4D4;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2B2B2B;
+  background: #2B84C7;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #000000;
+  background: #1F6CA6;
 }
 
 /* Tabular figures for Indian Rupee prices */
@@ -54,59 +51,48 @@ body {
 /* Hand-drawn pencil sketch borders & paper cards */
 .sketch-card {
   background-color: #FFFFFF;
-  border: 2px solid #1A1A1A;
+  border: 2px solid #1E1E1E;
   border-radius: 14px 18px 15px 17px / 17px 14px 18px 15px;
-  box-shadow: 3px 3px 0px #1A1A1A;
+  box-shadow: 3px 3px 0px #1E1E1E;
 }
 
 .sketch-btn {
-  border: 2px solid #141414;
+  border: 2px solid #1E1E1E;
   border-radius: 10px 14px 11px 13px / 13px 10px 14px 11px;
-  box-shadow: 2px 2px 0px #141414;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  box-shadow: 2px 2px 0px #1E1E1E;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
 }
 
 .sketch-btn:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0px #141414;
+  box-shadow: 4px 4px 0px #1E1E1E;
 }
 
 .sketch-btn:active {
   transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0px #141414;
+  box-shadow: 1px 1px 0px #1E1E1E;
 }
 
 .pencil-hatch {
   background-image: repeating-linear-gradient(
     -45deg,
     transparent,
-    transparent 5px,
-    rgba(20, 20, 20, 0.05) 5px,
-    rgba(20, 20, 20, 0.05) 6px
+    transparent 6px,
+    rgba(43, 132, 199, 0.06) 6px,
+    rgba(43, 132, 199, 0.06) 7px
   );
-}
-
-.parchment-border {
-  border: 2px solid #1A1A1A;
-}
-
-.gold-badge {
-  background: #FFFFFF;
-  border: 1.5px solid #141414;
-  color: #141414;
-  box-shadow: 2px 2px 0px #141414;
 }
 
 @keyframes pulseGlow {
   0%, 100% {
-    box-shadow: 3px 3px 0px #141414;
+    box-shadow: 3px 3px 0px #E56B55;
   }
   50% {
-    box-shadow: 6px 6px 0px #141414;
+    box-shadow: 6px 6px 0px #2B84C7;
   }
 }
 
 .spotlight-active {
   animation: pulseGlow 2.2s infinite ease-in-out;
-  border-color: #141414 !important;
+  border-color: #E56B55 !important;
 }
